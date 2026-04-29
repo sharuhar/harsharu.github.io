@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harshita Sharu | HR & Labor Relations Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #faf6f0;
+      --warm-white: #fff9f2;
+      --clay: #c4714a;
+      --clay-dark: #a35a38;
+      --clay-light: #e8a882;
+      --forest: #2d4a3e;
+      --forest-light: #3d6354;
+      --ink: #1a1a1a;
+      --muted: #6b6b6b;
+      --border: #e2d8cc;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      font-weight: 300;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 5%;
+      background: rgba(250,246,240,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.3rem;
+      color: var(--forest);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--clay); }
+
+    .nav-contact {
+      font-size: 0.85rem;
+      color: var(--forest);
+      text-decoration: none;
+      font-weight: 500;
+      border: 1px solid var(--forest);
+      padding: 0.4rem 1rem;
+      border-radius: 2rem;
+      transition: all 0.2s;
+    }
+
+    .nav-contact:hover {
+      background: var(--forest);
+      color: white;
+    }
+
+    /* HERO */
+    #home {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 5% 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      top: -10%;
+      right: -5%;
+      width: 55%;
+      height: 120%;
+      background: linear-gradient(135deg, #e8d5c4 0%, #d4b89a 40%, #c4956e 100%);
+      border-radius: 40% 0 0 60%;
+      opacity: 0.35;
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 640px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--clay);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.35rem 1rem;
+      border-radius: 2rem;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .hero-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.8rem, 5vw, 4.2rem);
+      line-height: 1.1;
+      color: var(--forest);
+      margin-bottom: 1.2rem;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--clay);
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+      max-width: 480px;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+
+    .hero-badges {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+      animation: fadeUp 0.6s 0.25s ease both;
+    }
+
+    .badge {
+      background: white;
+      border: 1px solid var(--border);
+      color: var(--forest);
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.3rem 0.9rem;
+      border-radius: 2rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+
+    .btn-primary {
+      background: var(--clay);
+      color: white;
+      padding: 0.9rem 2rem;
+      border-radius: 3rem;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: background 0.2s, transform 0.2s;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background: var(--clay-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--forest);
+      padding: 0.9rem 2rem;
+      border-radius: 3rem;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      border: 1.5px solid var(--forest);
+      transition: all 0.2s;
+      display: inline-block;
+    }
+
+    .btn-secondary:hover {
+      background: var(--forest);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* SECTION SHARED */
+    section { padding: 6rem 5%; }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--clay);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      color: var(--forest);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.7;
+      max-width: 520px;
+      margin-bottom: 3rem;
+    }
+
+    /* FEATURES */
+    #features { background: var(--warm-white); }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .feature-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 2rem;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+
+    .feature-card:hover {
+      box-shadow: 0 8px 30px rgba(196,113,74,0.12);
+      transform: translateY(-4px);
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--clay-light), var(--clay));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+      font-size: 1.2rem;
+    }
+
+    .feature-card h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.15rem;
+      color: var(--forest);
+      margin-bottom: 0.6rem;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+
+    /* ABOUT */
+    #about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-img-box {
+      width: 100%;
+      aspect-ratio: 4/5;
+      background: linear-gradient(135deg, #d4b89a, #c4714a);
+      border-radius: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.5rem;
+      text-align: center;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-img-box::before {
+      content: '';
+      position: absolute;
+      top: -30%;
+      left: -30%;
+      width: 80%;
+      height: 80%;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+    }
+
+    .about-stat-card {
+      position: absolute;
+      bottom: -1.5rem;
+      right: -1.5rem;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.2rem 1.5rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    .about-stat-card .stat-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2rem;
+      color: var(--clay);
+      line-height: 1;
+    }
+
+    .about-stat-card .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    .about-text .section-sub { margin-bottom: 1.5rem; }
+
+    .about-list {
+      list-style: none;
+      margin-bottom: 2rem;
+    }
+
+    .about-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .about-list li::before {
+      content: '✦';
+      color: var(--clay);
+      font-size: 0.7rem;
+      margin-top: 0.3rem;
+      flex-shrink: 0;
+    }
+
+    /* CAUSE / PRICING replaced with DONATE */
+    #donate { background: var(--forest); color: white; }
+
+    #donate .section-label { color: var(--clay-light); }
+    #donate .section-title { color: white; }
+    #donate .section-sub { color: rgba(255,255,255,0.65); max-width: 600px; }
+
+    .donate-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .donate-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 1.25rem;
+      padding: 2rem;
+      text-align: center;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .donate-card:hover {
+      background: rgba(255,255,255,0.12);
+      transform: translateY(-4px);
+    }
+
+    .donate-card.featured {
+      background: var(--clay);
+      border-color: var(--clay);
+    }
+
+    .donate-amount {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.5rem;
+      color: white;
+      margin-bottom: 0.25rem;
+    }
+
+    .donate-label {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.6);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+
+    .donate-card ul {
+      list-style: none;
+      margin-bottom: 1.75rem;
+    }
+
+    .donate-card ul li {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.75);
+      padding: 0.4rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .donate-card ul li:last-child { border-bottom: none; }
+
+    .btn-donate {
+      display: inline-block;
+      background: white;
+      color: var(--forest);
+      padding: 0.75rem 1.75rem;
+      border-radius: 2rem;
+      font-weight: 600;
+      font-size: 0.88rem;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .donate-card.featured .btn-donate {
+      background: var(--forest);
+      color: white;
+    }
+
+    .btn-donate:hover { opacity: 0.85; }
+
+    /* CONTACT */
+    #contact { background: var(--warm-white); }
+
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .contact-info h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.5rem;
+      color: var(--forest);
+      margin-bottom: 1rem;
+    }
+
+    .contact-info p {
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.9rem;
+      color: var(--forest);
+    }
+
+    .contact-detail span { color: var(--clay); font-size: 1.1rem; }
+
+    .contact-form {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 1.25rem;
+      padding: 2.5rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+
+    .form-group label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--forest);
+      letter-spacing: 0.04em;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      border: 1px solid var(--border);
+      border-radius: 0.6rem;
+      padding: 0.75rem 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      color: var(--ink);
+      background: var(--cream);
+      outline: none;
+      transition: border-color 0.2s;
+      resize: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus { border-color: var(--clay); }
+
+    .form-group.full { grid-column: 1 / -1; }
+
+    .form-submit {
+      margin-top: 1rem;
+    }
+
+    .form-submit button {
+      background: var(--clay);
+      color: white;
+      border: none;
+      padding: 0.9rem 2.5rem;
+      border-radius: 3rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      width: 100%;
+    }
+
+    .form-submit button:hover {
+      background: var(--clay-dark);
+      transform: translateY(-2px);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--ink);
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 2rem 5%;
+      font-size: 0.85rem;
+    }
+
+    footer a { color: var(--clay-light); text-decoration: none; }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+
+      #about {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .about-stat-card { right: 0; }
+
+      .contact-wrap {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#home" class="nav-logo">Harshita Sharu</a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#features">Skills</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#donate">Give Back</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="mailto:sharuhar@msu.edu" class="nav-contact">Say Hello</a>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <span class="hero-tag">HR &amp; Labor Relations</span>
+      <h1 class="hero-title">
+        Building <em>people-first</em><br>workplaces that work.
+      </h1>
+      <p class="hero-sub">
+        Hi, I'm Harshita, a Human Resources and Labor Relations student at Michigan State University passionate about employee advocacy, equitable workplaces, and community impact.
+      </p>
+      <div class="hero-badges">
+        <span class="badge">Employee Relations</span>
+        <span class="badge">Labor Law</span>
+        <span class="badge">Conflict Resolution</span>
+        <span class="badge">Organizational Development</span>
+      </div>
+      <div class="hero-cta">
+        <a href="#about" class="btn-primary">Learn About Me</a>
+        <a href="#contact" class="btn-secondary">Get in Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES / SKILLS -->
+  <section id="features">
+    <p class="section-label">What I Bring</p>
+    <h2 class="section-title">Skills &amp; Areas of Focus</h2>
+    <p class="section-sub">
+      My studies and experiences have equipped me with a diverse toolkit for navigating the complex human side of organizations.
+    </p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon" aria-hidden="true">⚖️</div>
+        <h3>Labor Law &amp; Policy</h3>
+        <p>Understanding of federal and state labor regulations, collective bargaining agreements, and employee rights frameworks.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" aria-hidden="true">🤝</div>
+        <h3>Employee Relations</h3>
+        <p>Building trust between employers and employees through transparent communication, conflict resolution, and fair practices.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" aria-hidden="true">📊</div>
+        <h3>HR Analytics</h3>
+        <p>Using data to identify workforce trends, improve retention, and support evidence-based people decisions.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" aria-hidden="true">🌱</div>
+        <h3>DEI &amp; Inclusion</h3>
+        <p>Committed to creating diverse, equitable, and inclusive environments where every employee can thrive.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" aria-hidden="true">🗣️</div>
+        <h3>Negotiation &amp; Mediation</h3>
+        <p>Skilled in facilitating difficult conversations, mediating disputes, and reaching mutually beneficial agreements.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" aria-hidden="true">📋</div>
+        <h3>Recruitment &amp; Onboarding</h3>
+        <p>Designing inclusive hiring processes and onboarding programs that set employees up for long-term success.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-visual">
+      <div class="about-img-box" role="img" aria-label="Harshita Sharu, HR and Labor Relations student at Michigan State University">
+        Harshita Sharu<br>
+        <span style="font-family:'DM Sans',sans-serif; font-size:1rem; opacity:0.85; font-weight:300;">MSU · HRLR Student</span>
+      </div>
+      <div class="about-stat-card">
+        <div class="stat-num">HRLR</div>
+        <div class="stat-label">Michigan State University</div>
+      </div>
+    </div>
+    <div class="about-text">
+      <p class="section-label">About Me</p>
+      <h2 class="section-title">Advocate for workers &amp; communities</h2>
+      <p class="section-sub">
+        I'm a Human Resources and Labor Relations student at Michigan State University with a passion for worker advocacy, organizational fairness, and community support. I believe that strong workplaces start with people feeling valued, heard, and protected.
+      </p>
+      <ul class="about-list">
+        <li>Studying HR strategy, labor law, and collective bargaining at MSU's HRLR program</li>
+        <li>Passionate about closing gaps between employer policy and employee lived experience</li>
+        <li>Committed to using HR as a tool for social equity and community uplift</li>
+        <li>Active interest in food insecurity advocacy and nonprofit workforce development</li>
+      </ul>
+      <a href="mailto:sharuhar@msu.edu" class="btn-primary">Reach Out to Me</a>
+    </div>
+  </section>
+
+  <!-- DONATE / GIVE BACK -->
+  <section id="donate">
+    <p class="section-label">Give Back</p>
+    <h2 class="section-title">Support Food Security in Our Community</h2>
+    <p class="section-sub">
+      Food insecurity affects millions of families across the U.S. I'm proud to support organizations working to ensure no one goes hungry. Every contribution — big or small — makes a real difference.
+    </p>
+    <div class="donate-cards">
+      <div class="donate-card">
+        <div class="donate-amount">$10</div>
+        <div class="donate-label">Small but mighty</div>
+        <ul>
+          <li>Feeds a family for a day</li>
+          <li>Supports local food banks</li>
+          <li>100% goes to food programs</li>
+        </ul>
+        <a href="https://www.feedingamerica.org/ways-to-give" class="btn-donate" target="_blank" rel="noopener">Donate $10</a>
+      </div>
+      <div class="donate-card featured">
+        <div class="donate-amount">$25</div>
+        <div class="donate-label">Most impactful</div>
+        <ul>
+          <li>Provides meals for a week</li>
+          <li>Supports community pantries</li>
+          <li>Helps families in crisis</li>
+        </ul>
+        <a href="https://www.feedingamerica.org/ways-to-give" class="btn-donate" target="_blank" rel="noopener">Donate $25</a>
+      </div>
+      <div class="donate-card">
+        <div class="donate-amount">$50</div>
+        <div class="donate-label">Champion level</div>
+        <ul>
+          <li>Supports a family for a month</li>
+          <li>Funds nutrition programs</li>
+          <li>Empowers local volunteers</li>
+        </ul>
+        <a href="https://www.feedingamerica.org/ways-to-give" class="btn-donate" target="_blank" rel="noopener">Donate $50</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-wrap">
+      <div class="contact-info">
+        <p class="section-label">Contact</p>
+        <h3>Let's connect</h3>
+        <p>
+          Whether you're interested in collaborating, have a question about HR and labor relations, or just want to say hello — my inbox is always open.
+        </p>
+        <div class="contact-detail">
+          <span>✉</span>
+          <a href="mailto:sharuhar@msu.edu">sharuhar@msu.edu</a>
+        </div>
+        <div class="contact-detail">
+          <span>📍</span>
+          East Lansing, Michigan
+        </div>
+        <div class="contact-detail">
+          <span>🎓</span>
+          Michigan State University
+        </div>
+      </div>
+      <div class="contact-form">
+        <form action="https://formspree.io/f/xlgaqaqq" method="POST">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" name="name" placeholder="Jane Smith" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Your Email</label>
+              <input type="email" id="email" name="email" placeholder="jane@email.com" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group full">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" name="subject" placeholder="What's this about?" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group full">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" placeholder="Tell me what's on your mind..." required></textarea>
+            </div>
+          </div>
+          <div class="form-submit">
+            <button type="submit">Send Message</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 Harshita Sharu &nbsp;·&nbsp; HR &amp; Labor Relations Portfolio &nbsp;·&nbsp; Michigan State University</p>
+    <p style="margin-top:0.5rem;">Template adapted from <a href="https://tooplate.com" target="_blank" rel="noopener">Tooplate</a></p>
+  </footer>
+
+</body>
+</html>
